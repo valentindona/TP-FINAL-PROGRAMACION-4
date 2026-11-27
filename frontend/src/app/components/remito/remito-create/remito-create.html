@@ -54,11 +54,19 @@
                                     </option>
                                 }
                             </select>
+
+                            @if (detalle.get('idItemDonacion')?.invalid && detalle.get('idItemDonacion')?.touched) {
+                                <small class="error">Debe seleccionar un ítem de donación</small>
+                            }
                         </div>
 
                         <div class="field-block">
                             <label>Cantidad a entregar</label>
                             <input type="number" formControlName="cantidad" min="1">
+
+                            @if (detalle.get('cantidad')?.invalid && detalle.get('cantidad')?.touched) {
+                                <small class="error">Ingresá una cantidad mayor a 0</small>
+                            }
                         </div>
 
                         <button type="button" class="btn-remove" (click)="eliminarItem(i)" [disabled]="items.length === 1">
@@ -73,7 +81,7 @@
 
         <div class="form-actions">
             <a routerLink="/remitos">Cancelar</a>
-            <button type="submit" [disabled]="formulario.invalid">
+            <button type="submit">
                 Crear Remito
             </button>
         </div>
